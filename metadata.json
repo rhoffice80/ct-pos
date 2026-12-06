@@ -1,0 +1,8 @@
+{
+  "name": "CT Laundry POS System",
+  "description": "Bilingual Arabic \u0026 English laundry POS and order tracking platform with multi-branch control, inventory management, printable thermal receipts, and 1-click WhatsApp customer notifications.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

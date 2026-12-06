@@ -1,0 +1,66 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Connection Test
+    match /_connection_test/{docId} {
+      allow read, write: if true;
+    }
+
+    // System Users
+    match /users/{userId} {
+      allow read, write: if true;
+    }
+
+    // Company Profiles
+    match /companies/{companyId} {
+      allow read, write: if true;
+    }
+
+    // Branches
+    match /branches/{branchId} {
+      allow read, write: if true;
+    }
+
+    // Service Catalog Items
+    match /serviceItems/{itemId} {
+      allow read, write: if true;
+    }
+
+    // Orders
+    match /orders/{orderId} {
+      allow read, write: if true;
+    }
+
+    // Promo Codes
+    match /promoCodes/{promoId} {
+      allow read, write: if true;
+    }
+
+    // Client Profiles
+    match /clientProfiles/{clientId} {
+      allow read, write: if true;
+    }
+
+    // Inventory Items
+    match /inventoryItems/{inventoryId} {
+      allow read, write: if true;
+    }
+
+    // Inventory
+    match /inventory/{inventoryId} {
+      allow read, write: if true;
+    }
+
+    // System Settings (Tax, VAT, App Config)
+    match /settings/{settingId} {
+      allow read, write: if true;
+    }
+
+    // Global Catch-all for subcollections or related resources
+    match /{document=**} {
+      allow read, write: if true;
+    }
+  }
+}
+

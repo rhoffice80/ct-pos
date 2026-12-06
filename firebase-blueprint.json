@@ -1,0 +1,200 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "System user account (Owner, Admin, or Cashier)",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "username": { "type": "string", "maxLength": 100 },
+        "name": { "type": "string", "maxLength": 100 },
+        "email": { "type": "string", "maxLength": 150 },
+        "phone": { "type": "string", "maxLength": 50 },
+        "role": { "type": "string", "enum": ["owner", "admin", "cashier"] },
+        "companyId": { "type": "string", "maxLength": 128 },
+        "companyName": { "type": "string", "maxLength": 150 },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "isBlocked": { "type": "boolean" },
+        "maxBranchesLimit": { "type": "number" },
+        "createdAt": { "type": "string", "maxLength": 50 }
+      },
+      "required": ["id", "username", "name", "role", "isBlocked", "createdAt"]
+    },
+    "CompanyProfile": {
+      "title": "CompanyProfile",
+      "description": "Company details and assigned admin",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "nameEn": { "type": "string", "maxLength": 150 },
+        "nameAr": { "type": "string", "maxLength": 150 },
+        "crNumber": { "type": "string", "maxLength": 100 },
+        "vatNumber": { "type": "string", "maxLength": 100 },
+        "phone": { "type": "string", "maxLength": 50 },
+        "email": { "type": "string", "maxLength": 150 },
+        "address": { "type": "string", "maxLength": 300 },
+        "assignedAdminId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "maxLength": 50 }
+      },
+      "required": ["id", "nameEn", "nameAr", "createdAt"]
+    },
+    "Branch": {
+      "title": "Branch",
+      "description": "Laundry store branch location",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "companyId": { "type": "string", "maxLength": 128 },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "nameEn": { "type": "string", "maxLength": 150 },
+        "nameAr": { "type": "string", "maxLength": 150 },
+        "addressEn": { "type": "string", "maxLength": 300 },
+        "addressAr": { "type": "string", "maxLength": 300 },
+        "phone": { "type": "string", "maxLength": 50 },
+        "taxNumber": { "type": "string", "maxLength": 100 },
+        "isActive": { "type": "boolean" }
+      },
+      "required": ["id", "nameEn", "nameAr", "isActive"]
+    },
+    "ServiceItem": {
+      "title": "ServiceItem",
+      "description": "Laundry catalog item and service prices",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "nameEn": { "type": "string", "maxLength": 150 },
+        "nameAr": { "type": "string", "maxLength": 150 },
+        "categoryEn": { "type": "string", "maxLength": 100 },
+        "categoryAr": { "type": "string", "maxLength": 100 },
+        "companyId": { "type": "string", "maxLength": 128 },
+        "isActive": { "type": "boolean" }
+      },
+      "required": ["id", "nameEn", "nameAr", "categoryEn", "categoryAr", "isActive"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Laundry customer order",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "receiptNumber": { "type": "string", "maxLength": 50 },
+        "clientName": { "type": "string", "maxLength": 150 },
+        "clientPhone": { "type": "string", "maxLength": 50 },
+        "branchId": { "type": "string", "maxLength": 128 },
+        "cashierId": { "type": "string", "maxLength": 128 },
+        "cashierName": { "type": "string", "maxLength": 100 },
+        "subtotal": { "type": "number" },
+        "taxAmount": { "type": "number" },
+        "discountAmount": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "status": { "type": "string", "enum": ["received", "in_progress", "ready", "delivered", "cancelled"] },
+        "paymentStatus": { "type": "string", "enum": ["unpaid", "paid", "partially_paid"] },
+        "paymentMethod": { "type": "string", "maxLength": 50 },
+        "notes": { "type": "string", "maxLength": 500 },
+        "isExpress": { "type": "boolean" },
+        "createdAt": { "type": "string", "maxLength": 50 },
+        "readyByTime": { "type": "string", "maxLength": 50 },
+        "deliveredAt": { "type": "string", "maxLength": 50 },
+        "whatsappNotificationSent": { "type": "boolean" }
+      },
+      "required": ["id", "receiptNumber", "clientName", "clientPhone", "totalAmount", "status", "paymentStatus", "createdAt"]
+    },
+    "PromoCode": {
+      "title": "PromoCode",
+      "description": "Discount coupon promo code",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "code": { "type": "string", "maxLength": 50 },
+        "type": { "type": "string", "enum": ["percentage", "fixed"] },
+        "value": { "type": "number" },
+        "usageCount": { "type": "number" },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string", "maxLength": 50 }
+      },
+      "required": ["id", "code", "type", "value", "isActive", "createdAt"]
+    },
+    "ClientProfile": {
+      "title": "ClientProfile",
+      "description": "Regular customer profile and default discount",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "maxLength": 150 },
+        "phone": { "type": "string", "maxLength": 50 },
+        "email": { "type": "string", "maxLength": 150 },
+        "discountPercent": { "type": "number" },
+        "notes": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "maxLength": 50 }
+      },
+      "required": ["id", "name", "phone", "createdAt"]
+    },
+    "InventoryItem": {
+      "title": "InventoryItem",
+      "description": "Branch supply stock item",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "branchId": { "type": "string", "maxLength": 128 },
+        "nameEn": { "type": "string", "maxLength": 150 },
+        "nameAr": { "type": "string", "maxLength": 150 },
+        "quantity": { "type": "number" },
+        "unit": { "type": "string", "maxLength": 50 },
+        "reorderThreshold": { "type": "number" },
+        "lastUpdated": { "type": "string", "maxLength": 50 }
+      },
+      "required": ["id", "branchId", "nameEn", "nameAr", "quantity", "unit", "lastUpdated"]
+    },
+    "TaxSettings": {
+      "title": "TaxSettings",
+      "description": "Global and company VAT and tax configuration",
+      "type": "object",
+      "properties": {
+        "isVatEnabled": { "type": "boolean" },
+        "vatPercentage": { "type": "number" },
+        "vatNumber": { "type": "string", "maxLength": 100 },
+        "taxInclusive": { "type": "boolean" },
+        "customReceiptNote": { "type": "string", "maxLength": 500 }
+      },
+      "required": ["isVatEnabled", "vatPercentage", "vatNumber"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "User accounts"
+    },
+    "/companies/{companyId}": {
+      "schema": { "$ref": "#/entities/CompanyProfile" },
+      "description": "Company profiles"
+    },
+    "/branches/{branchId}": {
+      "schema": { "$ref": "#/entities/Branch" },
+      "description": "Branch locations"
+    },
+    "/serviceItems/{serviceItemId}": {
+      "schema": { "$ref": "#/entities/ServiceItem" },
+      "description": "Laundry catalog service items"
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer laundry orders"
+    },
+    "/promoCodes/{promoCodeId}": {
+      "schema": { "$ref": "#/entities/PromoCode" },
+      "description": "Promotional discount codes"
+    },
+    "/clientProfiles/{clientId}": {
+      "schema": { "$ref": "#/entities/ClientProfile" },
+      "description": "Saved customer profiles"
+    },
+    "/inventoryItems/{inventoryId}": {
+      "schema": { "$ref": "#/entities/InventoryItem" },
+      "description": "Branch inventory stock items"
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/TaxSettings" },
+      "description": "System and tax settings documents"
+    }
+  }
+}
