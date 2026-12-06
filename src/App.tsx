@@ -8,9 +8,12 @@ import { CashierDashboard } from './components/Cashier/CashierDashboard';
 import { t } from './translations';
 import { AlertOctagon } from 'lucide-react';
 import { CashDrawerButton } from './components/CashDrawerButton';
+import { MembersPage } from './components/MembersPage';
+import { useMembersRoute } from './lib/membersRoute';
 
 const MainApp: React.FC = () => {
   const { language, currentUser } = useApp();
+  const { isMembersView, setMembersView } = useMembersRoute();
 
   if (!currentUser) {
     return <LoginPage />;
@@ -33,6 +36,8 @@ const MainApp: React.FC = () => {
               Your account ({currentUser.email}) has been deactivated by system administrator. Switch roles above to continue.
             </p>
           </div>
+        ) : isMembersView ? (
+          <MembersPage onBack={() => setMembersView(false)} />
         ) : (
           <>
             {/* Render Dashboard based on Role */}

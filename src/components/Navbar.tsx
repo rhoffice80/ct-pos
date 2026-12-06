@@ -2,11 +2,12 @@ import React, { useState } from 'react';
 import { useApp, getUserAssignedBranches } from '../context/AppContext';
 import { t } from '../translations';
 import { UserRole } from '../types';
-import { Globe, Building2, Crown, Shield, Store, LogOut, Check, LogIn, UserCog, Edit3 } from 'lucide-react';
+import { Globe, Building2, Crown, Shield, Store, LogOut, Check, LogIn, UserCog, Edit3, Lock, LayoutDashboard } from 'lucide-react';
 import { LoginModal } from './LoginModal';
 import { EditProfileModal } from './EditProfileModal';
 import { ActiveBranchDropdown } from './ActiveBranchDropdown';
 import { CashDrawerButton } from './CashDrawerButton';
+import { useMembersRoute } from '../lib/membersRoute';
 
 export const Navbar: React.FC = () => {
   const {
@@ -24,6 +25,7 @@ export const Navbar: React.FC = () => {
 
   const [isLoginOpen, setIsLoginOpen] = useState(false);
   const [isEditProfileOpen, setIsEditProfileOpen] = useState(false);
+  const { isMembersView, setMembersView } = useMembersRoute();
 
   if (!currentUser) return null;
 
@@ -135,6 +137,26 @@ export const Navbar: React.FC = () => {
               </div>
             ) : (
               <ActiveBranchDropdown variant="navbar" />
+            )}
+
+            {/* Members-only page toggle */}
+            {!currentUser.isBlocked && (
+              <button
+                onClick={() => setMembersView(!isMembersView)}
+                className={`flex items-center gap-1.5 px-3 py-1.5 border rounded-xl text-xs font-bold transition-all cursor-pointer shadow-xs ${
+                  isMembersView
+                    ? 'bg-indigo-600 border-indigo-500 text-white hover:bg-indigo-500'
+                    : 'bg-slate-800/80 border-slate-700/80 text-slate-200 hover:border-indigo-400/60 hover:text-white'
+                }`}
+                title={language === 'ar' ? 'صفحة الأعضاء' : 'Members-only page'}
+              >
+                {isMembersView ? <LayoutDashboard className="w-3.5 h-3.5" /> : <Lock className="w-3.5 h-3.5" />}
+                <span className="hidden sm:inline">
+                  {isMembersView
+                    ? (language === 'ar' ? 'لوحة التحكم' : 'Dashboard')
+                    : (language === 'ar' ? 'الأعضاء' : 'Members')}
+                </span>
+              </button>
             )}
 
             {/* Quick Open Cash Drawer Button in Navbar */}
